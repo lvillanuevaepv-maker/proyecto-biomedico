@@ -44,7 +44,14 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+     # Aplicaciones propias del proyecto
+    'usuarios',
+    'proyectos',
+    'datos',
 ]
+
+AUTH_USER_MODEL = 'usuarios.Usuario'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -136,3 +143,8 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# Redirecciones de autenticación
+LOGIN_URL = 'usuarios:inicio_sesion'
+LOGIN_REDIRECT_URL = 'usuarios:panel_principal'
+LOGOUT_REDIRECT_URL = 'usuarios:inicio_sesion'

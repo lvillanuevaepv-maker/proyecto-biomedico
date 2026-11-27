@@ -1,0 +1,43 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'usuarios/css/estilos.css' %}">
+    <title>Crear cuenta | Plataforma Biomédica</title>
+</head>
+<body>
+
+    <div class="auth-container">
+        <main class="auth-card">
+
+            <h1>Crear cuenta</h1>
+
+            <p>Regístrate para comenzar a trabajar con tus datos biomédicos.</p>
+
+            {% if messages %}
+                <div class="mensajes">
+                    {% for message in messages %}
+                        <div class="mensaje {{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+    
+
+            <form method="post">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit">Crear una cuenta</button>
+            </form>
+
+        </main>
+    </div>
+
+</body>
+</html>
