@@ -1,3 +1,4 @@
+
 {% load static %}
 
 <!DOCTYPE html>
@@ -22,7 +23,7 @@
                     Panel principal
                 </a>
 
-                <a href="#">
+                <a href="{% url 'proyectos:listar_proyectos' %}">
                     Mis proyectos
                 </a>
 
@@ -85,11 +86,19 @@
             <!-- Tarjetas informativas -->
             <section class="dashboard-card">
 
-                <h3>Mis proyectos</h3>
+                <h3>
+                    <a href="{% url 'proyectos:listar_proyectos' %}">
+                        Mis proyectos
+                    </a>
+                </h3>
 
                 <p>
                     Aquí podrás consultar y gestionar tus proyectos de investigación.
                 </p>
+
+                <a href="{% url 'proyectos:listar_proyectos' %}">
+                    Acceder a mis proyectos
+                </a>
 
             </section>
 

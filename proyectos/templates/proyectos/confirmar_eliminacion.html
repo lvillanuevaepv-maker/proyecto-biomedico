@@ -1,0 +1,81 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminar proyecto | Plataforma Biomédica</title>
+    <link rel="stylesheet" href="{% static 'usuarios/css/estilos.css' %}">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2>Plataforma Biomédica</h2>
+
+            <nav>
+                <a href="{% url 'usuarios:panel_principal' %}">Panel principal</a>
+                <a href="{% url 'proyectos:listar_proyectos' %}" class="active">Mis proyectos</a>
+                <a href="#">Conjuntos de datos</a>
+                <a href="#">Análisis</a>
+                <a href="#">Informes</a>
+            </nav>
+        </aside>
+
+        <main class="dashboard-content">
+
+            <header class="dashboard-header">
+                <h1>Eliminar proyecto</h1>
+
+                <div class="user-info">
+                    <span>{{ request.user.first_name }}</span>
+
+                    <form method="post" action="{% url 'usuarios:cerrar_sesion' %}">
+                        {% csrf_token %}
+                        <button type="submit">Cerrar sesión</button>
+                    </form>
+                </div>
+            </header>
+
+            <section class="welcome-section">
+                <h2>Confirmar eliminación</h2>
+                <p>Revisa la información antes de eliminar el proyecto.</p>
+            </section>
+
+            <section class="dashboard-card">
+
+                <h3>¿Estás seguro de que deseas eliminar este proyecto?</h3>
+
+                <p>
+                    <strong>{{ proyecto.nombre }}</strong>
+                </p>
+
+                <p>
+                    Esta acción no se puede deshacer. Se eliminará el proyecto
+                    y, en el futuro, los datos que dependan de él también podrían
+                    verse afectados.
+                </p>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <button type="submit">
+                        Confirmar eliminación
+                    </button>
+
+                    <a href="{% url 'proyectos:detalle_proyecto' proyecto.id %}">
+                        Cancelar
+                    </a>
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

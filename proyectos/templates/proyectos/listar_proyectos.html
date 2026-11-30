@@ -69,7 +69,11 @@
 
                     {% for proyecto in proyectos %}
                         <div>
-                            <h4>{{ proyecto.nombre }}</h4>
+                            <h4>
+                                <a href="{% url 'proyectos:detalle_proyecto' proyecto.id %}">
+                                    {{ proyecto.nombre }}
+                                </a>
+                            </h4>
 
                             {% if proyecto.descripcion %}
                                 <p>{{ proyecto.descripcion }}</p>

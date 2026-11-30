@@ -1,5 +1,5 @@
 
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 
@@ -42,4 +42,76 @@ def crear_proyecto(request):
 
     return render(request, 'proyectos/crear_proyecto.html', {
         'form': form
+    })
+
+
+@login_required
+def detalle_proyecto(request, proyecto_id):
+
+    proyecto = get_object_or_404(
+        Proyecto,
+        id=proyecto_id,
+        propietario=request.user
+    )
+
+    return render(request, 'proyectos/detalle_proyecto.html', {
+        'proyecto': proyecto
+    })
+
+
+@login_required
+def editar_proyecto(request, proyecto_id):
+
+    proyecto = get_object_or_404(
+        Proyecto,
+        id=proyecto_id,
+        propietario=request.user
+    )
+
+    if request.method == 'POST':
+        form = ProyectoForm(request.POST, instance=proyecto)
+
+        if form.is_valid():
+            form.save()
+
+            messages.success(
+                request,
+                'El proyecto se ha actualizado correctamente.'
+            )
+
+            return redirect(
+                'proyectos:detalle_proyecto',
+                proyecto_id=proyecto.id
+            )
+
+    else:
+        form = ProyectoForm(instance=proyecto)
+
+    return render(request, 'proyectos/editar_proyecto.html', {
+        'form': form,
+        'proyecto': proyecto
+    })
+
+
+@login_required
+def eliminar_proyecto(request, proyecto_id):
+
+    proyecto = get_object_or_404(
+        Proyecto,
+        id=proyecto_id,
+        propietario=request.user
+    )
+
+    if request.method == 'POST':
+        proyecto.delete()
+
+        messages.success(
+            request,
+            'El proyecto se ha eliminado correctamente.'
+        )
+
+        return redirect('proyectos:listar_proyectos')
+
+    return render(request, 'proyectos/confirmar_eliminacion.html', {
+        'proyecto': proyecto
     })
