@@ -1,0 +1,87 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Importar conjunto de datos | Plataforma Biomédica</title>
+    <link rel="stylesheet" href="{% static 'usuarios/css/estilos.css' %}">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2>Plataforma Biomédica</h2>
+
+            <nav>
+                <a href="{% url 'usuarios:panel_principal' %}">Panel principal</a>
+                <a href="{% url 'proyectos:listar_proyectos' %}" class="active">Mis proyectos</a>
+                <a href="#">Conjuntos de datos</a>
+                <a href="#">Análisis</a>
+                <a href="#">Informes</a>
+            </nav>
+        </aside>
+
+        <main class="dashboard-content">
+
+            <header class="dashboard-header">
+                <h1>Importar conjunto de datos</h1>
+
+                <div class="user-info">
+                    <span>{{ request.user.first_name }}</span>
+
+                    <form method="post" action="{% url 'usuarios:cerrar_sesion' %}">
+                        {% csrf_token %}
+                        <button type="submit">Cerrar sesión</button>
+                    </form>
+                </div>
+            </header>
+
+            <section class="welcome-section">
+                <h2>{{ proyecto.nombre }}</h2>
+                <p>Importa un nuevo conjunto de datos en este proyecto.</p>
+            </section>
+
+            <section class="dashboard-card">
+
+                <h3>Datos del archivo</h3>
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                        <div class="form-group">
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.errors %}
+                                <div class="error-message">
+                                    {% for error in field.errors %}
+                                        <p>{{ error }}</p>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <button type="submit">Subir archivo CSV</button>
+
+                    <a href="{% url 'proyectos:detalle_proyecto' proyecto.id %}">
+                        Cancelar
+                    </a>
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

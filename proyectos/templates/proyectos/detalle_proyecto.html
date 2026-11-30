@@ -74,6 +74,10 @@
                 </p>
 
                 <div>
+                    <a href="{% url 'datos:subir_conjunto_datos' proyecto.id %}">
+                        <button type="button">Importar conjunto de datos</button>
+                    </a>
+
                     <a href="{% url 'proyectos:editar_proyecto' proyecto.id %}">
                         <button type="button">Editar proyecto</button>
                     </a>

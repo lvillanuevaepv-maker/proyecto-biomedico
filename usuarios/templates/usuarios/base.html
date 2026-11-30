@@ -1,0 +1,91 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block titulo %}Plataforma Biomédica{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'usuarios/css/estilos.css' %}">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Barra lateral -->
+        <aside class="sidebar">
+
+            <h2>Plataforma Biomédica</h2>
+
+            <nav>
+                <a href="{% url 'usuarios:panel_principal' %}">
+                    Panel principal
+                </a>
+
+                <a href="{% url 'proyectos:listar_proyectos' %}">
+                    Mis proyectos
+                </a>
+
+                <a href="#">
+                    Conjuntos de datos
+                </a>
+
+                <a href="#">
+                    Análisis
+                </a>
+
+                <a href="#">
+                    Informes
+                </a>
+            </nav>
+
+        </aside>
+
+        <!-- Contenido principal -->
+        <main class="dashboard-content">
+
+            <header class="dashboard-header">
+
+                <h1>{% block encabezado %}Plataforma Biomédica{% endblock %}</h1>
+
+                <div class="user-info">
+
+                    <span>{{ request.user.first_name }}</span>
+
+                    <form method="post" action="{% url 'usuarios:cerrar_sesion' %}">
+                        {% csrf_token %}
+                        <button type="submit">Cerrar sesión</button>
+                    </form>
+
+                </div>
+
+            </header>
+
+            <!-- Mensajes del sistema -->
+            {% if messages %}
+                <div class="mensajes">
+
+                    {% for message in messages %}
+                        <div class="mensaje {{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+            {% endif %}
+
+            <!-- Contenido específico de cada página -->
+            {% block contenido %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+</body>
+</html>

@@ -17,3 +17,6 @@ Thumbs.db
 
 # Configuración local de VS Code
 .vscode/
+
+# Archivos subidos por los usuarios
+media/

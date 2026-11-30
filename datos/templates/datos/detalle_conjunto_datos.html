@@ -1,0 +1,100 @@
+
+{% extends 'usuarios/base.html' %}
+
+{% block contenido %}
+
+<div class="contenedor-principal">
+
+    <h1>Informe de calidad de los datos</h1>
+
+    <h2>{{ conjunto_datos.nombre }}</h2>
+
+    <p>
+        Proyecto: {{ conjunto_datos.proyecto.nombre }}
+    </p>
+
+    <p>
+        Fecha de subida: {{ conjunto_datos.fecha_subida|date:"d/m/Y H:i" }}
+    </p>
+
+    <hr>
+
+    <h2>Estructura del conjunto de datos</h2>
+
+    <p>
+        Número de filas:
+        <strong>{{ resultado_calidad.estructura.numero_filas }}</strong>
+    </p>
+
+    <p>
+        Número de columnas:
+        <strong>{{ resultado_calidad.estructura.numero_columnas }}</strong>
+    </p>
+
+    <h3>Columnas y tipos de datos</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Columna</th>
+                <th>Tipo de dato</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for columna, tipo in resultado_calidad.estructura.tipos_datos.items %}
+                <tr>
+                    <td>{{ columna }}</td>
+                    <td>{{ tipo }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h2>Valores ausentes</h2>
+
+    <p>
+        Total de valores ausentes:
+        <strong>{{ resultado_calidad.valores_ausentes.total_valores_ausentes }}</strong>
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Columna</th>
+                <th>Valores ausentes</th>
+                <th>Porcentaje</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for columna, datos in resultado_calidad.valores_ausentes.por_columna.items %}
+                <tr>
+                    <td>{{ columna }}</td>
+                    <td>{{ datos.cantidad }}</td>
+                    <td>{{ datos.porcentaje }} %</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h2>Filas duplicadas</h2>
+
+    <p>
+        Número de filas duplicadas:
+        <strong>{{ resultado_calidad.duplicados.numero_filas_duplicadas }}</strong>
+    </p>
+
+    <hr>
+
+    <a href="{% url 'proyectos:detalle_proyecto' conjunto_datos.proyecto.id %}">
+        Volver al proyecto
+    </a>
+
+</div>
+
+{% endblock %}
