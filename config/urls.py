@@ -23,7 +23,8 @@ urlpatterns = [
         pattern_name='usuarios:panel_principal',
         permanent=False
     ), name='inicio'),
-    
+
     path('admin/', admin.site.urls),
     path('usuarios/', include('usuarios.urls')),
+    path('proyectos/', include('proyectos.urls')),
 ]
