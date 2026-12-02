@@ -1,4 +1,5 @@
 
+import math
 import pandas as pd
 
 from django.shortcuts import render, redirect, get_object_or_404
@@ -112,10 +113,36 @@ def detalle_conjunto_datos(request, conjunto_id):
         # Analizar la calidad del conjunto de datos
         resultado_calidad = analizar_calidad(df)
 
+        # Obtener los nombres de las columnas
+        columnas = df.columns.tolist()
+
+        # Preparar una previsualización de las 10 primeras filas
+        previsualizacion = df.head(10).to_dict(orient='records')
+
+        # Seleccionar las columnas numéricas
+        datos_numericos = df.select_dtypes(include='number').drop(columns=['id'], errors='ignore')
+
+        # Preparar los datos para las visualizaciones
+        datos_graficos = {}
+
+        for columna in datos_numericos.columns:
+
+            valores = datos_numericos[columna].dropna().tolist()
+
+            # Convertir los valores a números compatibles con JSON
+            datos_graficos[str(columna)] = [
+                float(valor)
+                for valor in valores
+                if math.isfinite(float(valor))
+            ]
+
     finally:
         conjunto_datos.archivo.close()
 
     return render(request, 'datos/detalle_conjunto_datos.html', {
         'conjunto_datos': conjunto_datos,
-        'resultado_calidad': resultado_calidad
+        'resultado_calidad': resultado_calidad,
+        'columnas': columnas,
+        'previsualizacion': previsualizacion,
+        'datos_graficos': datos_graficos
     })

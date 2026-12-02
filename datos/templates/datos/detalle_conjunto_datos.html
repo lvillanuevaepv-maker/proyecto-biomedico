@@ -19,6 +19,38 @@
 
     <hr>
 
+    <h2>Previsualización de los datos</h2>
+
+    <p>
+        A continuación se muestran las primeras 10 filas del conjunto de datos.
+    </p>
+
+    <div style="overflow-x: auto;">
+
+        <table>
+            <thead>
+                <tr>
+                    {% for columna in columnas %}
+                        <th>{{ columna }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for fila in previsualizacion %}
+                    <tr>
+                        {% for valor in fila.values %}
+                            <td>{{ valor|default_if_none:"Sin valor" }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+    <hr>
+
     <h2>Estructura del conjunto de datos</h2>
 
     <p>
@@ -50,6 +82,87 @@
             {% endfor %}
         </tbody>
     </table>
+
+    <hr>
+
+    <h2>Estadísticas descriptivas</h2>
+
+    <p>
+        Resumen estadístico de las columnas numéricas del conjunto de datos.
+    </p>
+
+    {% if resultado_calidad.estadisticas_descriptivas %}
+
+        <div style="overflow-x: auto;">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Media</th>
+                        <th>Mediana</th>
+                        <th>Desviación estándar</th>
+                        <th>Mínimo</th>
+                        <th>Máximo</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for columna, estadisticas in resultado_calidad.estadisticas_descriptivas.items %}
+                        <tr>
+                            <td>{{ columna }}</td>
+                            <td>{{ estadisticas.media }}</td>
+                            <td>{{ estadisticas.mediana }}</td>
+                            <td>{{ estadisticas.desviacion_estandar|default_if_none:"No disponible" }}</td>
+                            <td>{{ estadisticas.minimo }}</td>
+                            <td>{{ estadisticas.maximo }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <p>
+            No se han encontrado columnas numéricas para calcular estadísticas descriptivas.
+        </p>
+
+    {% endif %}
+
+    <hr>
+
+    <h2>Visualización de datos</h2>
+
+    <p>
+        Histogramas de distribución de las variables numéricas.
+    </p>
+
+    {% if datos_graficos %}
+
+        {% for columna, valores in datos_graficos.items %}
+
+            <div class="dashboard-card">
+
+                <h3>Distribución de {{ columna }}</h3>
+
+                <div
+                    id="grafico-{{ forloop.counter }}"
+                    style="width: 100%; min-height: 350px;"
+                ></div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>
+            No hay variables numéricas disponibles para generar gráficos.
+        </p>
+
+    {% endif %}
 
     <hr>
 
@@ -96,5 +209,74 @@
     </a>
 
 </div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+
+{{ datos_graficos|json_script:"datos-graficos" }}
+
+<script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const datosGraficos = JSON.parse(
+            document.getElementById('datos-graficos').textContent
+        );
+
+        let indice = 1;
+
+        for (const [columna, valores] of Object.entries(datosGraficos)) {
+
+            const identificador = 'grafico-' + indice;
+
+            const datos = [{
+                x: valores,
+                type: 'histogram',
+                name: columna,
+                marker: {
+                    color: '#3b82f6'
+                },
+                hovertemplate:
+                    'Intervalo: %{x}<br>' +
+                    'Frecuencia: %{y}<extra></extra>'
+            }];
+
+            const configuracion = {
+                title: 'Distribución de ' + columna,
+                xaxis: {
+                    title: columna
+                },
+                yaxis: {
+                    title: 'Frecuencia'
+                },
+                bargap: 0.05,
+                margin: {
+                    t: 50,
+                    r: 20,
+                    b: 60,
+                    l: 60
+                }
+            };
+
+            Plotly.newPlot(
+                identificador,
+                datos,
+                configuracion,
+                {
+                    responsive: true,
+                    displaylogo: false
+                }
+            );
+
+            indice++;
+        }
+
+    });
+
+</script>
 
 {% endblock %}
